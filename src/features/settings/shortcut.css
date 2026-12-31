@@ -1,0 +1,264 @@
+.shortcut,
+.keycaps,
+.shortcut-tools,
+.shortcut-sheet header,
+.shortcut-sheet footer,
+.combo-preview,
+.keyboard-line,
+.keyboard-line button,
+.restore-shortcut {
+  display: flex;
+  align-items: center;
+}
+.shortcut {
+  padding: 7px 10px;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--muted);
+}
+.shortcut:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.keycaps {
+  gap: 4px;
+}
+.keycaps kbd {
+  height: 24px;
+  min-width: 24px;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--surface);
+}
+.shortcut-tools {
+  gap: 10px;
+  padding: 5px 0;
+}
+.shortcut-tools input {
+  flex: 1;
+  min-width: 0;
+}
+.key-section h3 {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 18px 0 4px;
+}
+.key-section button.key-row {
+  width: 100%;
+  font-size: 13px;
+  padding: 8px 0;
+}
+.key-section button.key-row:hover,
+.key-section button.key-row:focus-visible,
+.key-section button.key-row:hover kbd {
+  color: var(--accent);
+}
+.key-section button.key-row:hover kbd {
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  background: var(--soft);
+}
+.shortcut-picker {
+  margin: auto;
+  padding: 0;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  width: min(748px, 96vw);
+  max-width: 96vw;
+  max-height: 96vh;
+  overflow: auto;
+  box-shadow: 0 30px 90px #0005;
+}
+.shortcut-picker::backdrop {
+  background: #05050c65;
+  backdrop-filter: blur(4px);
+}
+.shortcut-sheet {
+  --edge: 21px;
+  padding: var(--edge) var(--edge) 0;
+  font-size: 13px;
+}
+.shortcut-sheet header {
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.shortcut-sheet h2 {
+  margin-top: 3px;
+  font-size: 18px;
+  font-weight: 610;
+}
+.combo-preview {
+  position: relative;
+  justify-content: center;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  height: 70px;
+  color: var(--muted);
+}
+.combo-preview .keycaps {
+  gap: 7px;
+}
+.combo-preview kbd {
+  background: var(--soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 33%, transparent);
+  border-bottom-width: 3px;
+  min-width: 39px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 550;
+}
+.combo-preview .icon {
+  position: absolute;
+  right: 10px;
+}
+.virtual-keyboard {
+  margin-top: 17px;
+  --key-gap: 5px;
+}
+.keyboard-line {
+  gap: var(--key-gap);
+  margin-top: var(--key-gap);
+}
+.keyboard-line button {
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 39px;
+  gap: 4px;
+  background: var(--surface);
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  box-shadow: 0 1px 1px #0001;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text);
+}
+.keyboard-line button span {
+  font-size: 14px;
+}
+.keyboard-line:first-child button {
+  height: 28px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.keyboard-line button.modifier,
+.keyboard-line button[data-key="Tab"],
+.keyboard-line button[data-key="Enter"],
+.keyboard-line button[data-key="Space"],
+.keyboard-line button[data-key="Backspace"] {
+  font-size: 11px;
+  color: var(--muted);
+}
+.keyboard-line button[data-key="Backspace"] {
+  flex-grow: 2.1;
+}
+.keyboard-line button[data-key="Tab"],
+.keyboard-line button[data-key="Backslash"] {
+  flex-grow: 1.55;
+}
+.keyboard-line:nth-child(4) button:first-child {
+  flex-grow: 1.85;
+}
+.keyboard-line button[data-key="Enter"] {
+  flex-grow: 2.35;
+}
+.keyboard-line button[data-key="Shift"] {
+  flex-grow: 2.6;
+}
+.keyboard-line:last-child .modifier {
+  flex-grow: 2.15;
+}
+.keyboard-line button[data-key="Space"] {
+  flex-grow: 4.9;
+}
+.keyboard-line:last-child button[data-key^="Arrow"] {
+  font-size: 16px;
+}
+.keyboard-line button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.keyboard-line button[aria-pressed="true"] {
+  background: #605ce0;
+  border-color: #514dc8;
+  color: #fff;
+  box-shadow: inset 0 1px #ffffff22;
+}
+.keyboard-line button[aria-pressed="true"]:hover {
+  background: #726ef0;
+}
+.keyboard-line button:active {
+  transform: translateY(1px);
+}
+.shortcut-sheet p {
+  margin: 13px 0 16px;
+  text-align: center;
+  font-size: 12px;
+  min-height: 18px;
+  color: var(--muted);
+}
+.shortcut-sheet .key-warning {
+  color: var(--danger);
+}
+.shortcut-sheet footer {
+  gap: 10px;
+  margin: 0 calc(-1 * var(--edge));
+  padding: 14px var(--edge);
+  border-top: 1px solid var(--line);
+}
+.restore-shortcut {
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 7px 0;
+}
+.restore-shortcut:hover {
+  color: var(--accent);
+}
+@media (max-height: 570px) {
+  .shortcut-sheet {
+    --edge: 15px;
+  }
+  .combo-preview {
+    height: 54px;
+  }
+  .keyboard-line button {
+    height: 34px;
+  }
+  .shortcut-sheet header {
+    margin-bottom: 9px;
+  }
+  .virtual-keyboard {
+    margin-top: 12px;
+  }
+  .shortcut-sheet p {
+    margin: 10px 0;
+  }
+  .shortcut-sheet footer {
+    padding-block: 10px;
+  }
+}
+@media (max-width: 710px) {
+  .keyboard-line button span {
+    display: none;
+  }
+  .keyboard-line button[data-key="Backspace"] {
+    font-size: 10px;
+  }
+  .virtual-keyboard {
+    --key-gap: 3px;
+  }
+  .shortcut-sheet {
+    --edge: 12px;
+  }
+}

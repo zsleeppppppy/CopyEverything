@@ -1,0 +1,122 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Bundle ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            arch: arm64
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            arch: x64
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            arch: x64
+    env:
+      RUSTUP_TOOLCHAIN: stable
+      TARGET_TRIPLE: ${{ matrix.target }}
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install stable Rust and target
+        run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Run native tests on the build host
+        run: cargo test --manifest-path src-tauri/Cargo.toml --locked
+
+      # Tauri runs npm run build through beforeBuildCommand for each target.
+      - name: Bundle macOS disk image and application
+        if: runner.os == 'macOS'
+        env:
+          APPLE_SIGNING_IDENTITY: '-'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run tauri:build -- --ci --target "$TARGET_TRIPLE" --bundles app,dmg -- --locked
+          bundle="src-tauri/target/$TARGET_TRIPLE/release/bundle"
+          app="$bundle/macos/CopyEverything.app"
+          codesign --verify --deep --strict "$app"
+          if [[ "$(uname -m)" == "$ARCH" ]]; then
+            "$app/Contents/MacOS/CopyEverything" --self-test
+          fi
+          mkdir packages
+          cp "$bundle"/dmg/*.dmg "packages/CopyEverything-macOS-$ARCH.dmg"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "packages/CopyEverything-macOS-$ARCH.app.zip"
+          unzip -tq "packages/CopyEverything-macOS-$ARCH.app.zip"
+
+      - name: Build Windows installers and portable archive
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          npm run tauri:build -- --ci --target $env:TARGET_TRIPLE --bundles "nsis,msi" -- --locked
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $out = "src-tauri/target/$env:TARGET_TRIPLE/release"
+          New-Item -ItemType Directory -Path packages,portable
+          Copy-Item "$out/bundle/nsis/*.exe" packages/CopyEverything-Windows-x64-setup.exe
+          Copy-Item "$out/bundle/msi/*.msi" packages/CopyEverything-Windows-x64.msi
+          Copy-Item "$out/CopyEverything.exe" portable/CopyEverything.exe
+          $smoke = Start-Process -FilePath (Resolve-Path portable/CopyEverything.exe).Path -ArgumentList '--self-test' -Wait -PassThru
+          if ($smoke.ExitCode -ne 0) { throw "Packaged desktop self-test failed" }
+          Copy-Item LICENSE portable/
+          Compress-Archive -Path portable/* -DestinationPath packages/CopyEverything-Windows-x64-portable.zip
+          if ((Get-ChildItem packages -File).Count -ne 3) { throw "Missing Windows package" }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bundle-${{ matrix.target }}
+          path: packages/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    name: Publish all packages together
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: bundle-*
+          path: packages
+          merge-multiple: true
+      - name: Verify package set and create the GitHub release
+        working-directory: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(CopyEverything-macOS-{arm64,x64}.{dmg,app.zip} CopyEverything-Windows-x64{.msi,-setup.exe,-portable.zip})
+          for file in "${files[@]}"; do test -s "$file"; done
+          sha256sum "${files[@]}" > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" "${files[@]}" SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
+            --title "CopyEverything $GITHUB_REF_NAME"

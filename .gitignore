@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+dist/
+dist-ssr/
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Local data & env
+.env
+.env.local
+*.db
+*.db-shm
+*.db-wal
+
+*.tsbuildinfo
+playwright-report/
+test-results/
+releases/

@@ -1,0 +1,638 @@
+.cv-shell {
+  --cv-shadow: 0 5px 18px #08081612, 0 2px 3px #08081608;
+  --cv-dot: color-mix(in srgb, var(--muted) 32%, transparent);
+  --cv-selection: color-mix(in srgb, var(--accent) 13%, transparent);
+  height: 100%;
+  display: flex;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dark .cv-shell {
+  --cv-shadow: 0 5px 18px #0003, 0 2px 3px #0002;
+}
+.cv-shell button:is(.cv-tile, .cv-more),
+.cv-shell
+  :is(.cv-toolbar, .cv-float, .cv-dock header, .cv-handle, .cv-dialog)
+  button,
+.cv-status button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 6px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  font-weight: 500;
+  font-size: 12px;
+  border-radius: 7px;
+  color: var(--muted);
+  transition:
+    background-color 100ms,
+    color 100ms;
+  cursor: pointer;
+}
+.cv-shell
+  :is(.cv-toolbar, .cv-float, .cv-dock, .cv-handle, .cv-dialog)
+  button:hover:not(:disabled),
+.cv-status button:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+.cv-shell :is(.cv-toolbar, .cv-float, .cv-handle, .cv-dialog) button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.cv-shell
+  :is(.cv-toolbar, .cv-float, .cv-dock, .cv-handle, .cv-dialog, .cv-hint)
+  svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.7;
+  flex-shrink: 0;
+}
+.cv-shell
+  :is(.cv-toolbar, .cv-float, .cv-dock, .cv-handle, .cv-dialog)
+  :is(button, input, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+.cv-divider {
+  height: 18px;
+  width: 1px;
+  background: var(--line);
+  margin: 0 5px;
+  flex-shrink: 0;
+}
+.cv-fill {
+  flex: 1;
+}
+.cv-dock {
+  flex: 0 0 clamp(182px, 22vw, 280px);
+  min-width: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.cv-dock header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9px 0 16px;
+  height: 47px;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.cv-dock label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  padding: 0 10px;
+  height: 34px;
+  color: var(--muted);
+  margin: 0 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.cv-dock label:focus-within {
+  border-color: var(--accent);
+}
+.cv-shell .cv-dock input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  background: none;
+  color: var(--text);
+  font-size: 12px;
+}
+.cv-dock .cv-list {
+  overflow: auto;
+  padding: 0 7px;
+  flex: 1;
+  min-height: 0;
+}
+.cv-shell button.cv-tile {
+  display: flex;
+  height: 54px;
+  width: 100%;
+  text-align: left;
+  gap: 10px;
+  justify-content: start;
+  cursor: grab;
+  border-radius: 8px;
+  padding: 0 7px;
+}
+.cv-tile i {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 29px;
+  height: 29px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.cv-tile img,
+.cv-chip {
+  height: 21px;
+  width: 21px;
+  object-fit: cover;
+  border-radius: 5px;
+  -webkit-user-drag: none;
+}
+.cv-tile span {
+  min-width: 0;
+  flex: 1;
+}
+.cv-tile b,
+.cv-tile small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cv-tile b {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 12px;
+}
+.cv-tile small {
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.cv-tile small svg {
+  display: inline;
+  width: 10px !important;
+  height: 10px !important;
+  margin-right: 4px;
+}
+.cv-tile > svg {
+  opacity: 0.45;
+}
+.cv-tile:hover > svg {
+  opacity: 1;
+}
+.cv-dock p,
+.cv-dock footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 12px 8px;
+  font-size: 11px;
+}
+.cv-dock footer {
+  border-top: 1px solid var(--line);
+}
+.cv-dock .cv-more {
+  width: 100%;
+}
+
+.cv-board {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+.cv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  height: 48px;
+  flex-shrink: 0;
+  overflow: auto;
+}
+.cv-shell .cv-toolbar button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--soft);
+}
+.cv-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  max-width: 200px;
+  margin-right: 4px;
+  flex-shrink: 1;
+}
+.cv-switch select {
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 550;
+  color: var(--text);
+  padding: 6px 24px 6px 28px;
+  appearance: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  border-radius: 7px;
+}
+.cv-switch select:hover {
+  background: var(--hover);
+}
+.cv-switch select option {
+  background: var(--panel);
+}
+.cv-switch svg {
+  position: absolute;
+  pointer-events: none;
+}
+.cv-switch > svg:first-child {
+  left: 6px;
+  color: var(--muted);
+}
+.cv-switch > svg:last-child {
+  right: 4px;
+  color: var(--muted);
+}
+.cv-space {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.cv-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    circle at center,
+    var(--cv-dot) 1px,
+    transparent 1.2px
+  );
+}
+.cv-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+.cv-empty,
+.cv-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.cv-empty {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: 20px;
+}
+.cv-empty svg {
+  width: 42px;
+  height: 42px;
+  stroke-width: 1.25;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.cv-empty h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+.cv-status {
+  height: 100%;
+  gap: 12px;
+}
+.cv-float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  bottom: 16px;
+  padding: 4px;
+  background: var(--panel);
+  box-shadow: var(--cv-shadow);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.cv-zoom {
+  right: 16px;
+}
+.cv-shell .cv-zoom button:nth-child(2) {
+  font: 11px var(--mono);
+  min-width: 51px;
+  color: var(--text);
+}
+.cv-batch {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 15px;
+  bottom: auto;
+  max-width: calc(100% - 20px);
+  overflow: auto;
+}
+.cv-batch b {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  min-width: 27px;
+  background: var(--soft);
+  height: 26px;
+  border-radius: 6px;
+  margin: 0 5px;
+  font-size: 12px;
+}
+.cv-hint {
+  position: absolute;
+  left: 16px;
+  bottom: 25px;
+  color: var(--muted);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.cv-marquee {
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--cv-selection);
+  position: absolute;
+  pointer-events: none;
+}
+.cv-node {
+  position: absolute;
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--muted) 32%, transparent);
+  border-radius: 12px;
+  box-shadow: var(--cv-shadow);
+  display: flex;
+  flex-direction: column;
+}
+.cv-node.is-selected {
+  border-color: var(--accent);
+  box-shadow:
+    var(--cv-shadow),
+    0 0 0 2px var(--cv-selection);
+}
+.cv-node.cv-group {
+  pointer-events: none;
+  background: color-mix(in srgb, var(--cv-tint) 7%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--cv-tint) 65%, transparent);
+  box-shadow: none;
+}
+.cv-group.is-selected {
+  border: 1px solid var(--accent);
+}
+.cv-handle {
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface);
+  border-radius: 11px 11px 0 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0 6px 0 12px;
+  height: 36px;
+  flex-shrink: 0;
+  color: var(--muted);
+  pointer-events: auto;
+}
+.cv-handle:active {
+  cursor: grabbing;
+}
+.cv-handle strong {
+  flex: 1;
+  font-weight: 550;
+  font-size: 12px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+  margin-left: 6px;
+}
+.cv-clip .cv-handle strong {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.065em;
+}
+.cv-node .cv-handle button {
+  height: 25px;
+  min-width: 25px;
+  padding: 0 5px;
+}
+.cv-node .cv-handle button svg {
+  width: 13px;
+  height: 13px;
+}
+.cv-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cv-tint);
+}
+.cv-note {
+  background: color-mix(in srgb, var(--cv-tint) 8%, var(--panel));
+}
+:is(.cv-note, .cv-group) .cv-handle {
+  background: color-mix(in srgb, var(--cv-tint) 19%, var(--panel));
+}
+.cv-note-content,
+.cv-content {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  border-radius: 0 0 11px 11px;
+  overscroll-behavior: contain;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.cv-content {
+  padding: 12px 12px 4px;
+  margin-bottom: 8px;
+}
+.cv-note-content {
+  font-size: 14px;
+  line-height: 1.6;
+  resize: none;
+  padding: 12px 16px 16px;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  width: 100%;
+}
+.cv-note-content::placeholder {
+  color: var(--muted);
+}
+.cv-resize,
+.cv-port {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+.cv-resize {
+  width: 18px;
+  height: 18px;
+  bottom: 1px;
+  right: 1px;
+  cursor: nwse-resize;
+  color: var(--muted);
+}
+.cv-resize svg {
+  width: 13px;
+  height: 13px;
+}
+.cv-port {
+  right: -9px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 18px;
+  width: 18px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 50%;
+  cursor: crosshair;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.cv-port svg {
+  width: 11px;
+  height: 11px;
+}
+.cv-node:hover .cv-port,
+.cv-node.is-selected .cv-port {
+  opacity: 1;
+}
+.cv-links {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 99999;
+}
+.cv-links g {
+  cursor: pointer;
+  pointer-events: auto;
+}
+.cv-link-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 15;
+  pointer-events: stroke;
+}
+.cv-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: 0.68;
+  stroke-width: 2;
+  pointer-events: none;
+}
+.cv-links circle {
+  fill: var(--accent);
+}
+.cv-links text {
+  fill: var(--text);
+  font-size: 12px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+.cv-links g:is(:hover, :focus-visible) .cv-line {
+  stroke-opacity: 1;
+  stroke-width: 3;
+}
+.cv-temp {
+  stroke-dasharray: 5 4;
+}
+.cv-dialog {
+  margin: auto;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: var(--cv-shadow);
+  width: min(360px, 90vw);
+}
+.cv-dialog::backdrop {
+  background: #05050b70;
+  backdrop-filter: blur(3px);
+}
+.cv-dialog form {
+  padding: 18px;
+}
+.cv-dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.cv-dialog input {
+  width: 100%;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.cv-dialog p {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.cv-dialog footer {
+  margin-top: 22px;
+  display: flex;
+  justify-content: end;
+  gap: 7px;
+}
+.cv-dialog footer button {
+  padding: 0 12px;
+}
+.cv-shell .cv-dialog footer .cv-save {
+  background: #5c55d9;
+  color: white;
+}
+.cv-shell .cv-dialog footer button.cv-save:hover:not(:disabled) {
+  background: #534cc7;
+  color: white;
+}
+.cv-shell .cv-dialog footer .cv-delete {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+}
+.cv-dialog footer .cv-delete:first-child {
+  margin-right: auto;
+}
+@container (max-width:550px) {
+  .cv-toolbar button span,
+  .cv-batch button span {
+    display: none;
+  }
+  .cv-toolbar {
+    padding: 0 7px;
+  }
+  .cv-hint {
+    display: none;
+  }
+}
